@@ -888,7 +888,7 @@ html .ghead { gap: 12px; } html .ghead > div { min-width: 0; } html .gnum { font
       if (!L.recent[site]) L.recent[site] = (await call('listInvoices', { site: site })).tabs;
       if (site !== SITE) return;   // switched license while loading
       list.innerHTML = L.recent[site].map(function (n) {
-        var t = n.replace(/^Lakeville › /, '').trim(), d = (t.match(/\d{1,2}\/\d{1,2}(?:\/\d{2,4})?$/) || [''])[0];
+        var t = n.replace(/^Lakeville › /, '').trim(), d = (t.match(/(?:\d{1,2}\/\d{1,2}(?:\/\d{2,4})?|TBD)$/i) || [''])[0];
       var nums = t.replace(d, '').match(/\d{5}(?:\/\d{5})*/) || [''];
       var nm = t.replace(d, '').replace(nums[0], '').replace(/\s+/g, ' ').trim() || t;
       return '<button type="button" data-inv="' + esc(n) + '"><span class="iwrap"><span class="iname">' + esc(nm) + '</span><span class="imeta">' +
