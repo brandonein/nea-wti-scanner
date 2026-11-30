@@ -285,7 +285,9 @@ html .alts button { border: 1px solid var(--line); border-radius: 10px; backgrou
 html .working { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
 
 html .gmeta { white-space: nowrap; text-align: right; font-size: 13px; line-height: 1.5; }
-html .ghead { gap: 12px; } html .ghead > div { min-width: 0; } html .gnum { font-size: 28px; line-height: 1.1; overflow-wrap: anywhere; }
+html .ghead { gap: 12px; } html .ghead > div { min-width: 0; } html .gnum { font-size: 24px; line-height: 1.15; overflow-wrap: anywhere; }
+html .tbatch { display: block; margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--mut); }
+html .tbatch b { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-weight: 700; color: var(--ink2); background: var(--seg); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -1141,6 +1143,11 @@ html .ghead { gap: 12px; } html .ghead > div { min-width: 0; } html .gnum { font
     if (L.sending || L.queue.length) { e.preventDefault(); e.returnValue = ''; }
   });
 
+  /** The batch for the box being scanned, so it can be checked against the label. */
+  function batchLine(r) {
+    return r && r.batch ? '<span class="tbatch">Batch <b>' + esc(r.batch) + '</b></span>' : '';
+  }
+
   function renderLive() {
     var inv = L.inv, tagged = inv.rows.filter(function (r) { return r.tag; }).length;
     var target = rowByNum(L.target);
@@ -1149,10 +1156,10 @@ html .ghead { gap: 12px; } html .ghead > div { min-width: 0; } html .gnum { font
       '<p class="gmeta">' + tagged + ' of ' + inv.rows.length + ' tagged' + (waiting ? '<br>Saving…' : '') +
       '<br><button type="button" id="invChange">Change invoice</button></p>';
     $('liveTarget').innerHTML = target
-      ? 'Box <span class="tbox">' + esc(target.box) + '</span> <span class="tsub">' + esc(shortItem(target.item)) + '</span>'
+      ? 'Box <span class="tbox">' + esc(target.box) + '</span> <span class="tsub">' + esc(shortItem(target.item)) + '</span>' + batchLine(target)
       : 'Every box on this invoice has a tag.';
     if (L.replacing && target) {
-      $('liveTarget').innerHTML = 'Replace box <span class="tbox">' + esc(target.box) + '</span> <span class="tsub">' + esc(shortItem(target.item)) + '</span>';
+      $('liveTarget').innerHTML = 'Replace box <span class="tbox">' + esc(target.box) + '</span> <span class="tsub">' + esc(shortItem(target.item)) + '</span>' + batchLine(target);
     }
     setVMsg(L.pending ? 'Paused. Check the warning below.' : L.replacing ? 'Point at the new label for box ' + (target ? target.box : '') :
       target ? 'Point at the blue label for box ' + target.box : 'All done. Tap a box to replace its tag.');
